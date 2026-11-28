@@ -18,13 +18,12 @@
         "64bit": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-x64-release.zip",
             "hash": "6e19d5d4ba3cac1c5a6f11ce82f47c8433c2f45871910427629e9a562fe871ba",
-            "post_install": [
-                "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
-                "echo \"update bin/shortcuts\"",
-                "$shell = New-Object -COM WScript.Shell",
-                "$shortcut = $shell.CreateShortCut(\"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\\DuckStation (preview).lnk\")",
-                "$shortcut.TargetPath = \"$original_dir\\duckstation-qt-x64-ReleaseLTCG.exe\"",
-                "$shortcut.Save()"
+            "post_install": "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
+            "shortcuts": [
+                [
+                    "duckstation-qt-x64-ReleaseLTCG.exe",
+                    "DuckStation (preview)"
+                ]
             ],
             "bin": [
                 [
@@ -36,13 +35,12 @@
         "arm64": {
             "url": "https://github.com/stenzek/duckstation/releases/download/preview/duckstation-windows-arm64-release.zip",
             "hash": "377324d33d413d52e37bace8fb5e3458c3fe3e05481ed43383d1a79a3b34c6f2",
-            "post_install": [
-                "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
-                "echo \"update bin/shortcuts\"",
-                "$shell = New-Object -COM WScript.Shell",
-                "$shortcut = $shell.CreateShortCut(\"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\\DuckStation (preview).lnk\")",
-                "$shortcut.TargetPath = \"$original_dir\\duckstation-qt-ARM64-ReleaseLTCG.exe\"",
-                "$shortcut.Save()"
+            "post_install": "New-item \"$dir\\portable.txt\" -ItemType File | Out-Null",
+            "shortcuts": [
+                [
+                    "duckstation-qt-ARM64-ReleaseLTCG.exe",
+                    "DuckStation (preview)"
+                ]
             ],
             "bin": [
                 [
@@ -78,11 +76,6 @@
         "shaders",
         "textures",
         "settings.ini"
-    ],
-    "pre_uninstall": "Copy-Item \"$dir\\settings.ini\" \"$persist_dir\" -ErrorAction SilentlyContinue -Force",
-    "post_uninstall": [
-        "echo \"update bin/shortcuts\"",
-        "Remove-Item \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Scoop Apps\\DuckStation (preview).lnk\""
     ],
     "checkver": {
         "url": "https://github.com/stenzek/duckstation/releases/tag/preview",
